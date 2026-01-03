@@ -204,7 +204,8 @@ rust_library = prelude_rule(
         rust_common.cxx_toolchain_arg() |
         rust_common.rust_toolchain_arg() |
         rust_common.workspaces_arg() |
-        third_party_common.create_third_party_build_root_attrs()
+        third_party_common.create_third_party_build_root_attrs() |
+        buck.allow_cache_upload_arg()
     ),
     uses_plugins = [RustProcMacroPlugin],
 )

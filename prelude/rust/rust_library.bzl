@@ -17,6 +17,10 @@ load(
     "merge_android_packageable_info",
 )
 load(
+    "@prelude//cxx:cxx_utility.bzl",
+    "cxx_attrs_get_allow_cache_upload",
+)
+load(
     "@prelude//cxx:linker.bzl",
     "IMPORT_LIBRARY_SUB_TARGET",
     "PDB_SUB_TARGET",
@@ -148,6 +152,9 @@ def rust_library_impl(ctx: AnalysisContext) -> list[Provider]:
     compile_ctx = compile_context(ctx)
     toolchain_info = compile_ctx.toolchain_info
 
+    # Get allow_cache_upload from attrs (defaults to False if not set)
+    allow_cache_upload = cxx_attrs_get_allow_cache_upload(ctx.attrs)
+
     # Multiple styles and language linkages could generate the same crate types
     # (eg procmacro or using preferred_linkage), so we need to see how many
     # distinct kinds of build we actually need to deal with.
@@ -165,6 +172,7 @@ def rust_library_impl(ctx: AnalysisContext) -> list[Provider]:
         params = meta_params,
         default_roots = _DEFAULT_ROOTS,
         incremental_enabled = ctx.attrs.incremental_enabled,
+        allow_cache_upload = allow_cache_upload,
     )
 
     # Generate the actions to build various output artifacts. Given the set of
@@ -181,6 +189,7 @@ def rust_library_impl(ctx: AnalysisContext) -> list[Provider]:
             params = params,
             default_roots = _DEFAULT_ROOTS,
             incremental_enabled = ctx.attrs.incremental_enabled,
+            allow_cache_upload = allow_cache_upload,
         )
         param_subtargets.setdefault(params, {})
 
@@ -194,6 +203,7 @@ def rust_library_impl(ctx: AnalysisContext) -> list[Provider]:
                     params = params,
                     default_roots = _DEFAULT_ROOTS,
                     incremental_enabled = ctx.attrs.incremental_enabled,
+                    allow_cache_upload = allow_cache_upload,
                 ),
                 MetadataKind("fast"): meta_fast,
             }
@@ -207,6 +217,7 @@ def rust_library_impl(ctx: AnalysisContext) -> list[Provider]:
                     params = params,
                     default_roots = _DEFAULT_ROOTS,
                     incremental_enabled = ctx.attrs.incremental_enabled,
+                    allow_cache_upload = allow_cache_upload,
                 )
             param_subtargets[params].update(subtargets_to_add)
 
