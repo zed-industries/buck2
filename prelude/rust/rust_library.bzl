@@ -152,8 +152,8 @@ def rust_library_impl(ctx: AnalysisContext) -> list[Provider]:
     compile_ctx = compile_context(ctx)
     toolchain_info = compile_ctx.toolchain_info
 
-    # Get allow_cache_upload from attrs (defaults to False if not set)
-    allow_cache_upload = cxx_attrs_get_allow_cache_upload(ctx.attrs)
+    # Get allow_cache_upload from attrs (defaults to True if not set)
+    allow_cache_upload = cxx_attrs_get_allow_cache_upload(ctx.attrs, default = True)
 
     # Multiple styles and language linkages could generate the same crate types
     # (eg procmacro or using preferred_linkage), so we need to see how many
@@ -384,6 +384,7 @@ def rust_library_impl(ctx: AnalysisContext) -> list[Provider]:
             default_roots = _DEFAULT_ROOTS,
             infallible_diagnostics = True,
             incremental_enabled = incr,
+            allow_cache_upload = allow_cache_upload,
         )
         clippy_artifacts[incr] = rust_compile(
             ctx = ctx,
@@ -393,6 +394,7 @@ def rust_library_impl(ctx: AnalysisContext) -> list[Provider]:
             default_roots = _DEFAULT_ROOTS,
             infallible_diagnostics = True,
             incremental_enabled = incr,
+            allow_cache_upload = allow_cache_upload,
         )
 
     incr_enabled = ctx.attrs.incremental_enabled

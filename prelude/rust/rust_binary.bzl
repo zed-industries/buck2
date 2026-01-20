@@ -334,6 +334,7 @@ def _rust_binary_common(
             infallible_diagnostics = True,
             incremental_enabled = incr,
             transformation_spec_context = transformation_spec_context,
+            allow_cache_upload = allow_cache_upload,
         )
         clippy_artifacts[incr] = rust_compile(
             ctx = ctx,
@@ -345,6 +346,7 @@ def _rust_binary_common(
             infallible_diagnostics = True,
             incremental_enabled = incr,
             transformation_spec_context = transformation_spec_context,
+            allow_cache_upload = allow_cache_upload,
         )
 
     providers = [RustcExtraOutputsInfo(
@@ -483,7 +485,7 @@ def rust_binary_impl(ctx: AnalysisContext) -> list[Provider]:
         compile_ctx = compile_ctx,
         default_roots = ["main.rs"],
         extra_flags = [],
-        allow_cache_upload = cxx_attrs_get_allow_cache_upload(ctx.attrs),
+        allow_cache_upload = cxx_attrs_get_allow_cache_upload(ctx.attrs, default = True),
     )
 
     return providers + [RunInfo(args = args)]
@@ -504,7 +506,7 @@ def rust_test_impl(ctx: AnalysisContext) -> list[Provider]:
         # lib.rs as potential candidates.
         default_roots = ctx.attrs.default_roots or ["main.rs", "lib.rs"],
         extra_flags = extra_flags,
-        allow_cache_upload = False,
+        allow_cache_upload = cxx_attrs_get_allow_cache_upload(ctx.attrs, default = True),
     )
 
     # Setup RE executors based on the `remote_execution` param.
