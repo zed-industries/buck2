@@ -62,10 +62,10 @@ def _system_rust_toolchain_impl(ctx):
 system_rust_toolchain = rule(
     impl = _system_rust_toolchain_impl,
     attrs = {
-        "allow_lints": attrs.list(attrs.string(), default = []),
+        "allow_lints": attrs.list(attrs.arg(), default = []),
         "clippy_toml": attrs.option(attrs.dep(providers = [DefaultInfo]), default = None),
         "default_edition": attrs.option(attrs.string(), default = None),
-        "deny_lints": attrs.list(attrs.string(), default = []),
+        "deny_lints": attrs.list(attrs.arg(), default = []),
         "doctests": attrs.bool(default = False),
         "nightly_features": attrs.bool(default = False),
         "report_unused_deps": attrs.bool(default = False),
@@ -74,7 +74,7 @@ system_rust_toolchain = rule(
         "rustc_target_triple": attrs.string(default = _DEFAULT_TRIPLE),
         "rustc_test_flags": attrs.list(attrs.arg(), default = []),
         "rustdoc_flags": attrs.list(attrs.arg(), default = []),
-        "warn_lints": attrs.list(attrs.string(), default = []),
+        "warn_lints": attrs.list(attrs.arg(), default = []),
     },
     is_toolchain_rule = True,
 )
